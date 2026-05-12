@@ -49,26 +49,28 @@ function isLikelyLocalDevOrigin(origin) {
   }
 }
 
-app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || origin === "null") {
-        callback(null, true);
-        return;
-      }
-      if (allowedOrigins.includes(origin)) {
-        callback(null, true);
-        return;
-      }
-      if (isDev && isLikelyLocalDevOrigin(origin)) {
-        callback(null, true);
-        return;
-      }
-      callback(null, false);
-    },
-    credentials: true,
-  })
-);
+app.use(cors());
+
+// app.use(
+//   cors({
+//     origin(origin, callback) {
+//       if (!origin || origin === "null") {
+//         callback(null, true);
+//         return;
+//       }
+//       if (allowedOrigins.includes(origin)) {
+//         callback(null, true);
+//         return;
+//       }
+//       if (isDev && isLikelyLocalDevOrigin(origin)) {
+//         callback(null, true);
+//         return;
+//       }
+//       callback(null, false);
+//     },
+//     credentials: true,
+//   })
+// );
 
 app.use((req, res, next) => {
   res.setHeader(
